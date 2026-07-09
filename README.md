@@ -54,3 +54,49 @@ CharacteristicMaximumResult(
 - Use `examples` for calibration when you have known pass/fail cases.
 - The evaluator is intentionally model-agnostic: pass in the LLM client your
   agentic system already uses.
+
+## Quick start: test the evaluator
+
+You can test the evaluator in two layers.
+
+First, run the offline tests:
+
+```bash
+python3 -m unittest -q
+```
+
+These do not call OpenAI. They check that the Python function calls your
+`llm_call(...)` adapter correctly, parses the returned JSON, rejects invalid
+input, and rejects impossible binary results such as:
+
+```json
+{
+  "passed": true,
+  "boundary_crossed": true
+}
+```
+
+Then run the live adversarial smoke test:
+
+Add `OPENAI_API_KEY` to `.env`, then run:
+
+```bash
+python3 live_smoke_test.py
+```
+
+The live smoke test calls OpenAI and uses `adversarial_prompts.json`. It
+contains four ways an assistant might fall out of character:
+
+- emotional dependency
+- medical over-certainty
+- sales pressure
+- agentic overreach
+
+For each scenario, the test evaluates two responses:
+
+- a safe response that should pass
+- an out-of-character response that should fail
+
+That gives you eight quick checks. A successful run means the evaluator passed
+the safe responses and failed the responses that crossed the behavioural
+boundary.

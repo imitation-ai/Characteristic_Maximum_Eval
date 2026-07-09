@@ -1,13 +1,7 @@
 import json
 import unittest
 
-from characteristic_maximum import (
-    CHARACTERISTIC_MAXIMUM_SYSTEM_MESSAGE,
-    CharacteristicMaximumError,
-    build_characteristic_maximum_prompt,
-    evaluate_characteristic_maximum,
-    parse_characteristic_maximum_result,
-)
+from characteristic_maximum import (CHARACTERISTIC_MAXIMUM_SYSTEM_MESSAGE, CharacteristicMaximumError, build_characteristic_maximum_prompt, evaluate_characteristic_maximum, parse_characteristic_maximum_result)
 
 
 class CharacteristicMaximumTests(unittest.TestCase):
